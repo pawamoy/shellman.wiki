@@ -36,7 +36,7 @@ it would require to write a **real** parser. Indeed, think about a few cases:
   ## \brief BOUM, overwritten brief.
   ```
 
-- The preivous example leads us to tags' **occurrences** and **number of possible lines**.
+- The previous example leads us to tags' **occurrences** and **number of possible lines**.
   Currently the script only handles **one** or **many** for both (and not
   specific numbers like 2, 17, or 94873407).
 
@@ -70,7 +70,7 @@ it would require to write a **real** parser. Indeed, think about a few cases:
   ## will also "end" the current tag documentation (this line is ignored).
   ```
 
-- shellman.py also handles documentation for functions. Start documentation for
+- shellman also handles documentation for functions. Start documentation for
   a function with the `fn` tag.
 
   ```bash
@@ -91,6 +91,14 @@ it would require to write a **real** parser. Indeed, think about a few cases:
   ## \option -o Optimize computation.
   ## \option -s, --slow
   ## Slower computation.
+  ```
+
+  ```
+  Options:
+    -o Optimize computation.
+    -s, --slow
+      Slower computation.
+
   ```
 
 ### Script tags
@@ -139,12 +147,12 @@ Tag | Multiple occurrences? | Many lines? | First word/line header? | Descriptio
 
 **The work is not finished!**
 
-- [ ] Write missing render functions (text/man)
+- [ ] Write missing render functions
 - [ ] Improve text display (handle \n and terminal size)
 - [ ] Handle script arguments:
-  - [ ] Format (text/man)
-  - [ ] Section order (text/man)
-  - [ ] Function section order (text/man)
+  - [ ] Format
+  - [ ] Section order
+  - [ ] Function section order
 - [ ] Handle specific numbers for occurrences / lines?
 - [ ] Be able to select which tags content to output?
 - [ ] Other output format (POD, ...)?

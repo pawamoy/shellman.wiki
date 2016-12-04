@@ -33,7 +33,7 @@ it would require to write a **real** parser. Indeed, think about a few cases:
   ## @brief This file is the README.
   ## \desc I personally prefer backslash,
   ## I find it more readable.
-  ## \brief BOUM, overwritten brief.
+  ## \brief Ignored: brief already written.
   ```
 
 - The previous example leads us to tags' **occurrences** and **number of possible lines**.
@@ -41,8 +41,8 @@ it would require to write a **real** parser. Indeed, think about a few cases:
   specific numbers like 2, 17, or 94873407).
 
   ```bash
-  ## \brief Accepted only once, and will be overwritten.
-  ## \brief The last one is kept. Only one line here.
+  ## \brief Accepted only once, next ones will be ignored.
+  ## \brief The first one is kept. Only one line here.
   ## So this line is ignored because it has no tags.
 
   ## \desc Accepted only once.

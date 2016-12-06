@@ -1,5 +1,21 @@
 Welcome to the shellman wiki!
 
+## Usage
+
+``shellman [-h01cw] [f {text,man,markdown}] [-i WHITELIST] [-o OUTPUT] FILE``
+
+### Options
+
+    -h, --help            show this help message and exit
+    -0, -n, --nice        be nice: return 0 even if warnings (default to true)
+    -1, --failfast        exit 1 at first warning encountered (only useful when not nice) (default to true)
+    -c, --check           check if the documentation is correct (default to false)
+    -f, --format FORMAT   format to write to: text, man, or markdown (default to text)
+    -i, --whitelist, --ignore WHITELIST
+                          comma-separated whitelist of tags: TAGNAME[:<OCCURRENCES><LINES>], occurrences and lines being 1 or + (default to none)
+    -o, --output OUTPUT   file to write to (default to stdout)
+    -w, --warn            actually display the warnings (default to true)
+
 ## Documentation syntax
 
 - Documentation lines always begin with `##`.
@@ -147,14 +163,27 @@ Tag | Multiple occurrences? | Many lines? | First word/line header? | Descriptio
 
 **The work is not finished!**
 
-- [ ] Write missing render functions
+- [ ] Write missing render functions in formatters
 - [ ] Improve text display (handle \n and terminal size)
-- [ ] Handle script arguments:
-  - [ ] Format
+- [x] Checking feature
+- [ ] Configuration file?
+- [ ] Handle specific numbers for occurrences / lines?
+- [ ] Be extensible?
+
+
+- Handle script arguments:
+  - [x] Format
   - [ ] Section order
   - [ ] Function section order
-- [ ] Handle specific numbers for occurrences / lines?
-- [ ] Be able to select which tags content to output?
-- [ ] Other output format (POD, ...)?
+  - [x] Be nice when checking
+  - [x] Warn (or not) when checking
+  - [x] Fail at first warning when checking
+  - [x] Ignore specific tags when checking
+
+
+
+- Other formats:
+  - [x] Markdown
+  - [ ] reStructuredText
 
 Pull requests are welcomed!

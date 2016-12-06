@@ -7,14 +7,14 @@ Welcome to the shellman wiki!
 ### Options
 
     -h, --help            show this help message and exit
-    -0, -n, --nice        be nice: return 0 even if warnings (default to true)
-    -1, --failfast        exit 1 at first warning encountered (only useful when not nice) (default to true)
+    -0, -n, --nice        be nice: return 0 even if warnings (default to false)
+    -1, --failfast        exit 1 at first warning encountered (only useful when not nice) (default to false)
     -c, --check           check if the documentation is correct (default to false)
     -f, --format FORMAT   format to write to: text, man, or markdown (default to text)
     -i, --whitelist, --ignore WHITELIST
                           comma-separated whitelist of tags: TAGNAME[:<OCCURRENCES><LINES>], occurrences and lines being 1 or + (default to none)
     -o, --output OUTPUT   file to write to (default to stdout)
-    -w, --warn            actually display the warnings (default to true)
+    -w, --warn            actually display the warnings (default to false)
 
 ## Documentation syntax
 

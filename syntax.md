@@ -1,4 +1,4 @@
-## Documentation syntax
+# Documentation syntax
 To write your documentation, you must follow a few simple rules.
 
 

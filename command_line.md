@@ -41,6 +41,13 @@ in [shellman's repository on GitLab][1] or [on GitHub][2].
   - [Using shellman on a lot of file](#using-shellman-on-a-lot-of-file)
   - [Using shellman with find](#using-shellman-with-find)
   - [Using shellman with find and xargs](#using-shellman-with-find-and-xargs)
+<!--
+- Using shellman in a Makefile
+- Playing with context
+  - Passing context with command-line arguments
+  - Passing context with environment variables
+  - Passing context with a JSON file
+-->
 
 ### Basic usage
 Simply pass the path to your script to shellman:
@@ -132,6 +139,7 @@ find big_project -iname "*.sh" | xargs -n 50 \
   shellman -twikipage -o big_project/wiki/{filename}.md
 ```
 
+<!--
 ### Using shellman in a Makefile
 
 ### Playing with context
@@ -141,3 +149,4 @@ find big_project -iname "*.sh" | xargs -n 50 \
 #### Passing context with environment variables
 
 #### Passing context with a JSON file
+-->

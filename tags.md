@@ -1,4 +1,4 @@
-## List of supported tags
+# List of supported tags
 
 You will find here the list of supported tags and examples of how to use them.
 

@@ -1,0 +1,5 @@
+- [Home](home)
+- [Command-line usage](command_line)
+- [Documentation syntax](syntax)
+- [Supported tags](tags)
+- [Writing templates](plugins)

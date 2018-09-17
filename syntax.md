@@ -71,4 +71,4 @@ To write your documentation, you must follow a few simple rules.
   ##   - and do that
   ```
 
-That's it! You may want to take a look at the [available tags](/tags) now.
+That's it! You may want to take a look at the [available tags](tags) now.

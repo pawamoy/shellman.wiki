@@ -22,7 +22,7 @@ shellman --template path:my/template
 
 The given path can be absolute or relative.
 
-See [How to write a template plugin](/plugins) on this wiki,
+See [How to write a template plugin](plugins) on this wiki,
 and [Jinja2's documentation](http://jinja.pocoo.org/docs/2.10/) for more
 information about how to write templates.
 
@@ -42,7 +42,7 @@ in [shellman's repository on GitLab][1] or [on GitHub][2].
   - [Using shellman with find](#using-shellman-with-find)
   - [Using shellman with find and xargs](#using-shellman-with-find-and-xargs)
 - [Using shellman in a Makefile](#using-shellman-in-a-makefile)
-- [Playing with context](#playing with context)
+- [Playing with context](#playing-with-context)
   - [Passing context with command-line arguments](#passing-context-with-command-line-arguments)
   - [Passing context with environment variables](#passing-context-with-environment-variables)
   - [Passing context with a JSON file](#passing-context-with-a-json-file)

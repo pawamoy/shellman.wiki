@@ -57,6 +57,7 @@ The bug tag is used to tell about bugs, usually one per tag, on several lines.
 ## This is typically a well-known bug that won't be fixed.
 ```
 **In templates:**
+- Reference: `{% for bug in shellman.doc.bug %}`
 - `{{ bug.text }}`: the text written after the tag.
 
 ### Brief
@@ -72,6 +73,7 @@ The brief tag is used to briefly tell what the script does.
 ## You can use multiple lines, but usually one is better.
 ```
 **In templates:**
+- Reference: `{% for brief in shellman.doc.brief %}`
 - `{{ brief.text }}`: the text written after the tag.
 
 ### Caveat
@@ -88,6 +90,7 @@ usually one per tag, on several lines.
 ## Use as many lines as you want.
 ```
 **In templates:**
+- Reference: `{% for caveat in shellman.doc.caveat %}`
 - `{{ caveat.text }}`: the text written after the tag.
 
 ### Copyright
@@ -103,6 +106,7 @@ The copyright tag is used to declare some copyright on the file.
 ## You could also include the text of the license.
 ```
 **In templates:**
+- Reference: `{% for copyright in shellman.doc.copyright %}`
 - `{{ copyright.text }}`: the text written after the tag.
 
 ### Date
@@ -118,6 +122,7 @@ The date tag is used to declare the date of the last update/version.
 ## It's just text, it will not be parsed as a date object. Prefer one line.
 ```
 **In templates:**
+- Reference: `{% for date in shellman.doc.date %}`
 - `{{ date.text }}`: the text written after the tag.
 
 ### Description
@@ -133,6 +138,7 @@ The description tag is used to write the description of the script.
 ## Usually takes many lines.
 ```
 **In templates:**
+- Reference: `{% for desc in shellman.doc.desc %}`
 - `{{ desc.text }}`: the text written after the tag.
 
 ### Environment variable
@@ -157,6 +163,7 @@ used in the script.
 ## The first word will be the variable name (everything before the first space).
 ```
 **In templates:**
+- Reference: `{% for env in shellman.doc.env %}`
 - `{{ env.name }}`: the name of the environment variable (`MY_VARIABLE`).
 - `{{ env.description }}`: the description of the environment variable.
 
@@ -177,6 +184,7 @@ The error tag is used to write about typical errors when using the script.
 ## see \stderr and \exit.
 ```
 **In templates:**
+- Reference: `{% for error in shellman.doc.error %}`
 - `{{ error.text }}`: the text written after the tag.
 
 ### Example
@@ -204,6 +212,7 @@ The example tag is used to add examples of usage.
 ## But you can simply skip the description if it easy enough to understand.
 ```
 **In templates:**
+- Reference: `{% for example in shellman.doc.example %}`
 - `{{ example.brief }}`: the brief explanation / title of the example.
 - `{{ example.code }}`: the code of the example.
 - `{{ example.code_lang }}`: the language specified after \example-code if any.
@@ -230,6 +239,7 @@ The exit status tag is used to declare what exit codes are returned, and when/wh
 ## The code can also be a string.
 ```
 **In templates:**
+- Reference: `{% for exit in shellman.doc.exit %}`
 - `{{ exit.code }}`: the exit code.
 - `{{ exit.description }}`: the description of the event
   (when the script exits with this code).
@@ -249,6 +259,7 @@ The file tag is used to tell about the files used by the script.
 ## I think you got it.
 ```
 **In templates:**
+- Reference: `{% for file in shellman.doc.file %}`
 - `{{ file.name }}`: the name of the file, usually its absolute path.
 - `{{ file.description }}`: the description of how the file is used.
 
@@ -298,6 +309,8 @@ Each line without a tag will be appended to the description.
 - `{{ function.stdout }}`: the list of standard output messages.
 
 ### History
+The history tag is used to write about the history of the project.
+Interesing dates, change of maintainer, etc.
 
 **Syntax:**
 ```
@@ -311,9 +324,11 @@ Each line without a tag will be appended to the description.
 ## 2K stars on GitHub!
 ```
 **In templates:**
+- Reference: `{% for history in shellman.doc.history %}`
 - `{{ history.text }}`: the text written after the tag.
 
 ### License
+The license tag is used to write licensing information.
 
 **Syntax:**
 ```
@@ -338,9 +353,11 @@ Each line without a tag will be appended to the description.
 ## OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 **In templates:**
+- Reference: `{% for license in shellman.doc.license %}`
 - `{{ license.text }}`: the text written after the tag.
 
 ### Note
+The note tag is used to write a note about something.
 
 **Syntax:**
 ```
@@ -352,16 +369,50 @@ Each line without a tag will be appended to the description.
 ## Here is the URL: https://gitlab.com/pawamoy/shellman.
 ```
 **In templates:**
+- Reference: `{% for note in shellman.doc.note %}`
 - `{{ note.text }}`: the text written after the tag.
 
 ### Option
+The option tag is used to document one of your script options.
+
+**Syntax:**
+```
+## \option SIGNATURE
+## DESCRIPTION...
+[## \option-default DEFAULT]
+[## \option-group GROUP]
+```
+
+`SIGNATURE` being `[short option, ][long option ][positional arguments]`.
 
 **Example:**
 ```
-## \option
+## \option -h, --help
+## Print this help and exit.
+## \option-group General options
+
+## \option -c, --context CONTEXT...
+## Inject specified context into the template.
+## Context can be a KEY=VALUE string or a JSON string.
+
+## \option --easter-egg
+## \option-default False
+## \option-group Experimental options
+## Activate the easter-egg.
 ```
 **In templates:**
+- Reference: `{% for option in shellman.doc.option %}`
+- `{{ option.short }}`: the short option if any.
+- `{{ option.long }}`: the long option if any.
+- `{{ option.positional }}`: the option's positional arguments if any.
+- `{{ option.default }}`: the default value of the option.
+- `{{ option.group }}`: the option's group.
+- `{{ option.description }}`: the option's description.
+- `{{ option.signature }}`: the option's signature.
+
 ### See also
+The see also tag is used to mention other related things
+(websites, tools, etc.).
 
 **Syntax:**
 ```
@@ -372,9 +423,12 @@ Each line without a tag will be appended to the description.
 ## \seealso A note about something else to look at.
 ```
 **In templates:**
+- Reference: `{% for seealso in shellman.doc.seealso %}`
 - `{{ seealso.text }}`: the text written after the tag.
 
 ### Standard Error
+The standard error tag is used to tell what is written on the standard error,
+and when/why.
 
 **Syntax:**
 ```
@@ -382,12 +436,15 @@ Each line without a tag will be appended to the description.
 ```
 **Example:**
 ```
-## \stderr
+## \stderr The download progression is printed on standard error.
 ```
 **In templates:**
+- Reference: `{% for stderr in shellman.doc.stderr %}`
 - `{{ stderr.text }}`: the text written after the tag.
 
 ### Standard Input
+The standard input tag is used to tell what is expected on the standard input,
+and when/why.
 
 **Syntax:**
 ```
@@ -395,12 +452,15 @@ Each line without a tag will be appended to the description.
 ```
 **Example:**
 ```
-## \stdin
+## \stdin Standard input expects JSON formatted text.
 ```
 **In templates:**
+- Reference: `{% for stdin in shellman.doc.stdin %}`
 - `{{ stdin.text }}`: the text written after the tag.
 
 ### Standard Output
+The standard output tag is used to tell what is written on the standard output,
+and when/why.
 
 **Syntax:**
 ```
@@ -408,12 +468,14 @@ Each line without a tag will be appended to the description.
 ```
 **Example:**
 ```
-## \stdout
+## \stdout This script prints your geolocation on standard output.
 ```
 **In templates:**
+- Reference: `{% for stdout in shellman.doc.stdout %}`
 - `{{ stdout.text }}`: the text written after the tag.
 
 ### Usage
+The usage tag is used to show how to use the script.
 
 **Syntax:**
 ```
@@ -421,13 +483,18 @@ Each line without a tag will be appended to the description.
 ```
 **Example:**
 ```
-## \usage
+## \usage shellman [-h] [-c CONTEXT...] [--context-file FILE] [-t TEMPLATE] [-m] [-o OUTPUT] [FILE [FILE ...]]
+
+## \usage my_script on
+## \usage my_script off
 ```
 **In templates:**
+- Reference: `{% for usage in shellman.doc.usage %}`
 - `{{ usage.program }}`: the program name (name of the executable).
-- `{{ usage.command }}`: the command syntax.
+- `{{ usage.command }}`: the command string.
 
 ### Version
+The version tag is used to denotate the current version of the script.
 
 **Syntax:**
 ```
@@ -435,7 +502,8 @@ Each line without a tag will be appended to the description.
 ```
 **Example:**
 ```
-## \version
+## \version 1.3.0
 ```
 **In templates:**
+- Reference: `{% for version in shellman.doc.version %}`
 - `{{ version.text }}`: the text written after the tag.

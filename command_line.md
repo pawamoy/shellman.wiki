@@ -66,10 +66,9 @@ in [shellman's repository on GitLab][1] or [on GitHub][2].
 ## Examples
 - [Basic usage](#basic-usage)
 - [Previewing a man page](#previewing-a-man-page)
-- [Multiple input files](#passing-multiple-input-files)
-  - [Merging contents of multiple files](#merging-contents-of-multiple-files)
+- [Multiple input files](#multiple-input-files)
   - [Using variable output name](#using-variable-output-name)
-  - [Using shellman on a lot of file](#using-shellman-on-a-lot-of-file)
+  - [Merging contents of multiple files](#merging-contents-of-multiple-files)
   - [Using shellman with find](#using-shellman-with-find)
   - [Using shellman with find and xargs](#using-shellman-with-find-and-xargs)
 - [Using shellman in a Makefile](#using-shellman-in-a-makefile)

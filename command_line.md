@@ -6,6 +6,37 @@ Usage: shellman [-h] [-c CONTEXT [CONTEXT ...]]
                 [FILE [FILE ...]]
 ```
 
+*Positional arguments:*
+- `FILE`: path to the file(s) to read. Use - to read on standard input.
+
+*Optional arguments:*
+- `-h, --help`: show this help message and exit
+- `-c, --context CONTEXT [CONTEXT ...]`:
+  context to inject when rendering the template. You can
+  pass JSON strings or key=value pairs. Example:
+  `--context project=hello '{"version": [0, 3, 1]}'`.
+- `--context-file CONTEXT_FILE`:
+  JSON file to read context from. By default shellman
+  will try to read the file '.shellman.json' in the
+  current directory.
+- `-t, --template TEMPLATE`:
+  the Jinja2 template to use. Prefix with `path:` to
+  specify the path to a custom template. Available
+  templates: helptext, manpage, manpage.1, manpage.3,
+  manpage.groff, manpage.markdown, manpage.md, wikipage,
+  wikipage.markdown, wikipage.md
+- `-m, --merge`:
+  with multiple input files, merge their contents in the
+  output instead of appending (default: False).
+- `-o, --output OUTPUT`:
+  file to write to (default: stdout). You can use the
+  following variables in the output name: `{basename}`,
+  `{ext}`, `{filename}` (equal to `{basename}.{ext}`),
+  `{filepath}`, `{dirname}`, `{dirpath}`, and `{vcsroot}`
+  (git and mercurial supported). They will be populated from
+  each input file.
+
+
 ## Builtin templates
 The available builtin templates are:
 1. `helptext`: A basic help text typically printed by scripts' `--help` option.
@@ -208,10 +239,12 @@ CLI arguments have priority over environment variables,
 which have priority over JSON file context.
 
 #### Passing context with command-line arguments
-The option to pass context is `-c` or `--context`. It accepts one or more
-positional arguments. These positional arguments can have two forms:
-a JSON-formatted string or a KEY=VALUE string. The KEY part can be dot-separated
-to declare a nested item. The VALUE part will always be a string.
+The option to pass context is `-c` or `--context`.
+It accepts one or more positional arguments.
+These positional arguments can have two forms:
+a JSON-formatted string or a KEY=VALUE string.
+The KEY part can be dot-separated to declare a nested item.
+The VALUE part will always be a string.
 
 Here are a few examples:
 
